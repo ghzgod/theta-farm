@@ -1,0 +1,11 @@
+tmp/
+.venv/
+__pycache__/
+docs/superpowers/
+.DS_Store
+PRODUCT.md
+DESIGN.md
+.impeccable/
+site/data/
+.ruff_cache/
+node_modules/

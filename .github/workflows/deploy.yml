@@ -1,0 +1,88 @@
+name: Fetch option chains and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Every 30 minutes, 13:00 to 21:30 UTC, Monday to Friday (covers the
+    # 9:30 AM to 4:00 PM ET session in both EST and EDT).
+    - cron: "*/30 13-21 * * 1-5"
+    # Monthly keep-alive so GitHub never pauses the schedule after 60 quiet days.
+    - cron: "17 12 1 * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  keepalive:
+    if: github.event.schedule == '17 12 1 * *'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Re-enable this workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/enable"
+
+  deploy:
+    if: github.event.schedule != '17 12 1 * *'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run logic tests
+        run: node --test
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Seed last good data from the live site
+        # A ticker Yahoo refuses this run keeps the copy that is already live.
+        run: |
+          mkdir -p site/data
+          base="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/data"
+          if curl -fsSL "$base/index.json" -o /tmp/index.json; then
+            for t in $(jq -r '.tickers[].ticker' /tmp/index.json); do
+              curl -fsSL "$base/$t.json" -o "site/data/$t.json" || echo "no live copy of $t"
+            done
+            echo "seeded $(ls site/data | wc -l) files"
+          else
+            echo "no live data yet, first deploy"
+          fi
+
+      - name: Fetch option chains
+        run: uv run scripts/fetch_chains.py
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy (attempt 1)
+        id: d1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.d1.outcome == 'failure'
+        run: sleep 20
+      - name: Deploy (attempt 2)
+        id: d2
+        if: steps.d1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.d1.outcome == 'failure' && steps.d2.outcome == 'failure'
+        run: sleep 30
+      - name: Deploy (final attempt)
+        if: steps.d1.outcome == 'failure' && steps.d2.outcome == 'failure'
+        uses: actions/deploy-pages@v4

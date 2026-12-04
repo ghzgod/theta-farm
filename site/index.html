@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theta Farm</title>
+<meta name="description" content="Options-selling simulator: pick a stock, a strike and an expiration, then see what you collect and what happens at expiration.">
+<script>
+try{var t=localStorage.getItem('tf-theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="hatch-gain" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="hg"/></pattern>
+<pattern id="hatch-loss" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="hl"/><line x1="0" y1="0" x2="5" y2="0" class="hl"/></pattern>
+</defs></svg>
+<header class="band">
+<a class="brand" href="./"><span class="mark" aria-hidden="true"></span><span>Theta Farm</span></a>
+<nav aria-label="Main"><a class="on" href="./" aria-current="page">Simulator</a><a href="selling_options_guide.pdf" target="_blank" rel="noopener"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8m8 4H8m8 4H8"/></svg>Guide</a></nav>
+<span class="asof" id="asof">&nbsp;</span>
+<button class="icon-btn theme" id="theme" type="button" aria-label="Switch to light theme" title="Switch to light theme"><span class="to-dark"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="to-light"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+</header>
+<main class="app">
+<aside class="setup panel" aria-label="Trade setup">
+<div class="field combo-wrap">
+<span class="lbl" id="stock-lbl">Stock</span>
+<button class="combo" id="combo" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="stock-lbl combo"></button>
+<div class="pop" id="pop" hidden>
+<input id="combo-search" type="text" role="combobox" aria-expanded="true" aria-controls="combo-list" aria-autocomplete="list" aria-label="Search stocks" placeholder="Search ticker or name" autocomplete="off" spellcheck="false">
+<ul id="combo-list" role="listbox" aria-label="Stocks"></ul>
+</div>
+</div>
+<div class="field"><span class="lbl" id="side-lbl">Sell a</span>
+<div class="segs" role="group" aria-labelledby="side-lbl"><button class="seg" type="button" data-side="call" aria-pressed="true">Call</button><button class="seg" type="button" data-side="put" aria-pressed="false">Put</button></div></div>
+<div class="field own" id="own-field"></div>
+<div class="field cash" id="cash-field" hidden></div>
+<div class="field"><span class="lbl" id="exp-lbl">Expiration</span><div class="exps" id="exps" role="radiogroup" aria-labelledby="exp-lbl"></div></div>
+<div class="field saved"><span class="lbl">Saved scenarios</span><ul class="saved-list" id="saved"></ul></div>
+</aside>
+<div class="work" id="work">
+<div id="trade"></div>
+<div id="strikes"></div>
+</div>
+<noscript><p class="noscript">Theta Farm needs JavaScript to draw the simulator.</p></noscript>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

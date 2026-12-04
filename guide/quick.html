@@ -98,8 +98,8 @@ svg .dl{fill:var(--band-ink);font:700 11px var(--body)}
 .sw.l{background:repeating-linear-gradient(135deg,var(--loss) 0 .8px,transparent .8px 3.2pt),repeating-linear-gradient(45deg,var(--loss) 0 .8px,transparent .8px 3.2pt)}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12pt}
 .tile{display:grid;gap:6pt;padding:12pt 13pt;border:1px solid var(--line);border-radius:6pt;background:var(--ground)}
-.tile.pos{border-top:4px solid var(--accent)}
-.tile.neg{border-top:4px solid var(--loss)}
+.tile.pos{background:var(--tint);border-color:color-mix(in oklab,var(--accent) 35%,var(--line))}
+.tile.neg{background:var(--tint-l);border-color:color-mix(in oklab,var(--loss) 40%,var(--line))}
 .t-top{display:flex;align-items:center;gap:7pt;color:var(--ink-2)}
 .t-top .ic{color:inherit}
 .tile.pos .t-top .ic{color:var(--accent)}.tile.neg .t-top .ic{color:var(--loss)}

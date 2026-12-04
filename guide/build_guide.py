@@ -428,10 +428,11 @@ P.append(page(10, "At Fidelity", f"""
 </ul>
 <div class="cta">{rosette(56)}<div><h2>Practice first, free</h2><p>Try any of 35 stocks on real option prices, drag the price at expiration, and see what happens to your shares or cash.</p><p class="url">{SITE}</p></div></div>"""))
 
-css = (HERE / "guide.css").read_text()
-html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Selling options, a plain guide</title>
+if __name__ == "__main__":
+    css = (HERE / "guide.css").read_text()
+    html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Selling options, a plain guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Public+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>{css}</style></head><body>{DEFS}{''.join(P)}</body></html>"""
-(HERE / "guide.html").write_text(html)
-print("wrote", HERE / "guide.html", len(html))
+    (HERE / "guide.html").write_text(html)
+    print("wrote", HERE / "guide.html", len(html))

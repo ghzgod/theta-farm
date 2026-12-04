@@ -148,7 +148,7 @@ svg .dl{fill:var(--band-ink);font:700 11px var(--body)}
 .steps6 .ic{color:var(--accent);margin-bottom:3pt}
 .steps6 b{font:780 12.5pt/1.2 var(--display);font-stretch:110%}
 .steps6 span:last-child{font-size:9.5pt;color:var(--ink-2)}
-.st-n{position:absolute;top:11pt;right:12pt;font:800 20pt/1 var(--display);font-stretch:120%;color:var(--line-strong)}
+.st-n{position:absolute;top:11pt;right:12pt;font:800 20pt/1 var(--display);font-stretch:120%;color:var(--muted)}
 .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .thumbs div{display:grid;gap:3pt;padding:12pt 10pt;border-left:1px solid var(--line)}
 .thumbs div:first-child{border-left:0;padding-left:0}
